@@ -1,0 +1,55 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=0.25, maximum-scale=6">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' blob: data:; object-src 'none'">
+<style>
+  body { margin: 0; background: #e2e8f0; font-family: sans-serif; }
+  #msg { padding: 32px; text-align: center; color: #475569; }
+  .docx-wrapper { padding: 8px !important; background: #e2e8f0 !important; align-items: flex-start !important; }
+  pre { margin: 0; padding: 14px; background: #fff; white-space: pre-wrap; word-wrap: break-word; }
+</style>
+</head>
+<body>
+<div id="msg">Loading…</div>
+<div id="view"></div>
+<script src="jszip.min.js"></script>
+<script src="docx-preview.min.js"></script>
+<script src="pptx-preview.umd.js"></script>
+<script>
+(async function () {
+  const msg = document.getElementById('msg');
+  const view = document.getElementById('view');
+  const type = new URLSearchParams(location.search).get('type');
+  try {
+    const res = await fetch('/doc');
+    if (!res.ok) throw new Error('Could not read the file');
+    const data = await res.arrayBuffer();
+    if (type === 'docx') {
+      await docx.renderAsync(data, view, null, { inWrapper: true, breakPages: true, useBase64URL: true });
+      // Shrink the page to the screen width; pinch to zoom in.
+      const page = view.querySelector('section.docx');
+      if (page && page.offsetWidth + 16 > window.innerWidth) view.style.zoom = window.innerWidth / (page.offsetWidth + 16);
+    } else if (type === 'pptx') {
+      const w = Math.max(window.innerWidth - 16, 280);
+      view.style.padding = '8px';
+      const viewer = pptxPreview.init(view, { width: w, mode: 'list' });
+      await viewer.preview(data);
+      const box = view.querySelector('.pptx-preview-wrapper');
+      if (box) { box.style.height = 'auto'; box.style.overflow = 'visible'; box.style.background = 'transparent'; }
+    } else {
+      const pre = document.createElement('pre');
+      pre.textContent = new TextDecoder().decode(data);
+      view.appendChild(pre);
+    }
+    msg.remove();
+    document.title = 'ready';
+  } catch (e) {
+    msg.textContent = 'Could not display this file: ' + (e && e.message ? e.message : e);
+    document.title = 'error';
+  }
+})();
+</script>
+</body>
+</html>

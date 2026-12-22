@@ -1,0 +1,19 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Document card -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M34,26 L62,26 L74,38 L74,80 C74,82.2 72.2,84 70,84 L34,84 C31.8,84 30,82.2 30,80 L30,30 C30,27.8 31.8,26 34,26 Z" />
+    <!-- Folded corner -->
+    <path
+        android:fillColor="#CBD5E1"
+        android:pathData="M62,26 L62,38 L74,38 Z" />
+    <!-- Colored stripes symbolizing Word, Excel, PowerPoint, PDF -->
+    <path android:fillColor="#2563EB" android:pathData="M38,44 L62,44 L62,49 L38,49 Z" />
+    <path android:fillColor="#16A34A" android:pathData="M38,54 L66,54 L66,59 L38,59 Z" />
+    <path android:fillColor="#EA580C" android:pathData="M38,64 L58,64 L58,69 L38,69 Z" />
+    <path android:fillColor="#DC2626" android:pathData="M38,74 L64,74 L64,78 L38,78 Z" />
+</vector>
